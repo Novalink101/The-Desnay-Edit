@@ -1,944 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Desnay Edit | Premium Personalised Newspapers</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-    <style>
-        /* --- PITCH BLACK PREMIUM GLASS SYSTEM --- */
-        :root {
-            --bg-pitch-black: #000000;
-            --bg-gradient: radial-gradient(circle at 50% 0%, #1a1510 0%, #000000 60%);
-            
-            /* Glass Variables */
-            --glass-bg: rgba(255, 255, 255, 0.02);
-            --glass-border: rgba(212, 175, 55, 0.25);
-            
-            --gold-primary: #D4AF37;
-            --gold-dark: #997A21;
-            
-            --text-main: #FFFFFF;
-            --text-muted: #8A8A8A;
-            
-            --font-script: 'Great Vibes', cursive;
-            --font-serif: 'Playfair Display', serif;
-            --font-sans: 'Montserrat', sans-serif;
-        }
-
-        /* --- RESET --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-pitch-black);
-            background-image: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* --- NAVIGATION (Floating Black Glass Pill) --- */
-        header {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 600px;
-            background: rgba(10, 10, 10, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 50px;
-            padding: 12px 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(212, 175, 55, 0.05);
-            z-index: 1000;
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            text-decoration: none;
-        }
-
-        .nav-icon {
-            background: transparent;
-            border: 1px solid var(--gold-primary);
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: var(--gold-primary);
-            font-family: var(--font-serif);
-            font-size: 16px;
-            font-weight: 700;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
-        }
-
-        .nav-text h1 {
-            font-family: var(--font-serif);
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--gold-primary);
-            line-height: 1.2;
-            letter-spacing: 1px;
-        }
-
-        .nav-text p {
-            font-size: 0.55rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        /* --- MAIN HERO SECTION --- */
-        .hero {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 140px 20px 60px;
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* --- PITCH BLACK GLASS LOGO CONTAINER --- */
-        .logo-container {
-            width: 260px;
-            height: 260px;
-            border-radius: 50%;
-            background: var(--glass-bg);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(212, 175, 55, 0.1);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 40px;
-            position: relative;
-            padding: 25px;
-        }
-
-        .logo-container::after {
-            content: '';
-            position: absolute;
-            inset: 8px;
-            border-radius: 50%;
-            border: 1px dashed rgba(212, 175, 55, 0.3);
-            pointer-events: none;
-        }
-
-        .logo-title {
-            font-family: var(--font-serif);
-            font-size: 1.1rem;
-            color: var(--gold-primary);
-            letter-spacing: 1.5px;
-            margin-bottom: 2px;
-            text-transform: uppercase;
-            line-height: 1.2;
-        }
-
-        .logo-subtitle {
-            font-size: 0.4rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .logo-script {
-            font-family: var(--font-script);
-            font-size: 1.8rem;
-            color: var(--text-main);
-            line-height: 0.9;
-            margin-bottom: 2px;
-            text-shadow: 0 2px 10px rgba(255,255,255,0.1);
-        }
-
-        .logo-tagline {
-            font-size: 0.35rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--gold-dark);
-            margin-top: 8px;
-        }
-
-        /* --- TYPOGRAPHY --- */
-        .hero-subtitle {
-            font-family: var(--font-sans);
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            color: var(--gold-primary);
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .hero-subtitle::before, .hero-subtitle::after {
-            content: '';
-            display: block;
-            width: 30px;
-            height: 1px;
-            background-color: var(--gold-primary);
-            opacity: 0.6;
-        }
-
-        .hero-title {
-            font-family: var(--font-serif);
-            font-size: 3.2rem;
-            color: var(--gold-primary);
-            line-height: 1.1;
-            margin-bottom: 10px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
-        }
-
-        .hero-script-title {
-            font-family: var(--font-script);
-            font-size: 3rem;
-            color: var(--text-main);
-            margin-bottom: 40px;
-            line-height: 1;
-            text-shadow: 0 2px 15px rgba(255, 255, 255, 0.2);
-        }
-
-        .hero-events {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            padding: 15px 30px;
-            border-radius: 50px;
-            margin-bottom: 40px;
-            font-size: 0.75rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--text-main);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
-
-        /* --- MAIN CONTENT & SERVICES SECTIONS --- */
-        .section-padding {
-            padding: 80px 20px;
-            max-width: 1000px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .section-heading {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .section-heading h2 {
-            font-family: var(--font-serif);
-            font-size: 2.2rem;
-            color: var(--gold-primary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        .section-heading p {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* Glass Cards Layout */
-        .glass-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            margin-bottom: 40px;
-        }
-
-        /* --- NEW SWIPE CAROUSEL CSS --- */
-        .carousel-wrapper {
-            position: relative;
-            width: 100%;
-            margin: 0 auto;
-            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-        }
-
-        .carousel-track {
-            display: flex;
-            gap: 20px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-            padding: 20px 5%;
-            -ms-overflow-style: none; 
-            scrollbar-width: none; 
-        }
-
-        .carousel-track::-webkit-scrollbar {
-            display: none; 
-        }
-
-        .carousel-item {
-            flex: 0 0 auto;
-            width: 75vw; 
-            max-width: 320px; 
-            scroll-snap-align: center;
-            padding: 10px;
-            margin-bottom: 0;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            aspect-ratio: 1 / 1; 
-            overflow: hidden;
-        }
-
-        .carousel-item:hover {
-            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
-            border-color: var(--gold-primary);
-        }
-
-        .carousel-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; 
-            border-radius: 12px;
-            display: block;
-            pointer-events: none; 
-        }
-
-        .swipe-hint {
-            text-align: center;
-            font-size: 0.7rem;
-            color: var(--gold-primary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-top: 10px;
-            opacity: 0.7;
-        }
-
-        /* Pricing Table */
-        .pricing-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .pricing-table th, .pricing-table td {
-            padding: 20px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-        }
-
-        .pricing-table th {
-            color: var(--gold-primary);
-            font-family: var(--font-sans);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .pricing-table td {
-            font-size: 1rem;
-            color: var(--text-main);
-        }
-        
-        .pricing-table .price-col {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            color: var(--gold-primary);
-            font-weight: 700;
-        }
-
-        .pricing-note {
-            text-align: center;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 15px;
-        }
-
-        /* How to Order Steps */
-        .steps-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .step-item {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-        }
-
-        .step-number {
-            font-family: var(--font-serif);
-            font-size: 1.2rem;
-            color: var(--gold-primary);
-            border: 1px solid var(--gold-primary);
-            width: 45px;
-            height: 45px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 50%;
-            flex-shrink: 0;
-            background: rgba(212, 175, 55, 0.05);
-        }
-
-        .step-text h4 {
-            font-family: var(--font-sans);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-main);
-            margin-bottom: 5px;
-        }
-
-        .step-text p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        /* Policies & FAQ Lists */
-        .policy-block, .faq-block {
-            margin-bottom: 25px;
-        }
-
-        .policy-block h4, .faq-block h4 {
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--gold-primary);
-            margin-bottom: 8px;
-        }
-
-        .policy-block p, .faq-block p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-        }
-
-        /* Contact Table */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .contact-item {
-            background: rgba(212, 175, 55, 0.05);
-            border: 1px solid var(--glass-border);
-            padding: 20px;
-            border-radius: 15px;
-        }
-
-        .contact-item .label {
-            display: block;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--gold-primary);
-            margin-bottom: 8px;
-        }
-
-        .contact-item .value {
-            font-family: var(--font-serif);
-            font-size: 1.1rem;
-            color: var(--text-main);
-        }
-
-        /* Buttons */
-        .contact-cta {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-top: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 15px 40px;
-            background-color: var(--gold-primary);
-            color: var(--bg-pitch-black);
-            text-decoration: none;
-            font-family: var(--font-sans);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-size: 0.8rem;
-            border-radius: 30px;
-            transition: all 0.3s ease;
-            border: 1px solid var(--gold-primary);
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-        }
-
-        .btn:hover {
-            background-color: transparent;
-            color: var(--gold-primary);
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            color: var(--gold-primary);
-            box-shadow: none;
-        }
-
-        .btn-outline:hover {
-            background-color: var(--gold-primary);
-            color: var(--bg-pitch-black);
-        }
-
-        /* --- FOOTER & DEVELOPER CREDIT --- */
-        footer {
-            text-align: center;
-            padding: 60px 20px 30px;
-            border-top: 1px solid var(--glass-border);
-            background: rgba(0, 0, 0, 0.8);
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer-title {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            color: var(--gold-primary);
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        .footer-thanks {
-            font-family: var(--font-script);
-            font-size: 2rem;
-            color: var(--text-main);
-            margin: 20px 0;
-        }
-
-        .footer-small {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-        }
-
-        /* The Developer Contact Spot */
-        .dev-credit {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-        }
-
-        .dev-credit:hover {
-            color: var(--gold-primary);
-            border-color: var(--gold-primary);
-            background: rgba(212, 175, 55, 0.05);
-            transform: translateY(-2px);
-        }
-
-        .dev-credit svg {
-            width: 14px;
-            height: 14px;
-            fill: currentColor;
-        }
-
-        /* --- FLOATING WHATSAPP BUTTON --- */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background-color: #25D366; 
-            color: var(--bg-pitch-black);
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-            z-index: 1000;
-            transition: transform 0.3s ease;
-            text-decoration: none;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        /* --- RESPONSIVE DESIGN --- */
-        @media (max-width: 768px) {
-            header {
-                width: 92%;
-                padding: 10px 20px;
-            }
-            
-            .logo-container { 
-                width: 220px; 
-                height: 220px; 
-            }
-            .logo-title { font-size: 1rem; }
-            .logo-script { font-size: 1.6rem; }
-            .logo-tagline { font-size: 0.3rem; }
-            
-            .hero-title { font-size: 2.2rem; letter-spacing: 1px; }
-            .hero-script-title { font-size: 2.2rem; margin-bottom: 30px; }
-            
-            .hero-events {
-                font-size: 0.6rem;
-                padding: 12px 20px;
-                width: 100%;
-                max-width: 350px;
-                line-height: 1.8;
-            }
-
-            .glass-card {
-                padding: 25px;
-            }
-
-            .pricing-table th, .pricing-table td { padding: 10px; font-size: 0.8rem; }
-            .pricing-table .price-col { font-size: 1.2rem; }
-            
-            .contact-cta { flex-direction: column; width: 100%; max-width: 300px; margin: 30px auto 0; }
-            .btn { width: 100%; padding: 15px 20px; }
-            
-            .carousel-item {
-                width: 85vw; 
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Desnay Edit | Premium Personalised Newspapers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707; --panel:rgba(255,255,255,.035); --line:rgba(255,255,255,.12);
+  --gold:#D4AF37; --gold-dark:#997A21; --glow:#ffd98a;
+  --text:#fff; --muted:#9a9a9a;
+  --script:'Great Vibes',cursive; --serif:'Playfair Display',serif; --sans:'DM Sans',sans-serif; --wide:'Michroma',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+
+/* NAV */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:26px 5vw;transition:background .4s,backdrop-filter .4s}
+header.scrolled{background:rgba(8,8,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:16px 5vw}
+.nav-brand{text-decoration:none;display:inline-block;justify-self:start}
+.nav-brand h1{font-family:var(--wide);font-size:1rem;letter-spacing:.16em;font-weight:400;line-height:1.2;text-transform:uppercase;white-space:nowrap}
+.nav-brand p{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:#a8a8a8;text-align:center;margin-top:3px;font-weight:400}
+nav{display:flex;gap:0;font-size:.86rem}
+nav a{text-decoration:none;color:#e6e6e6;position:relative;padding:0 14px 0 28px;transition:color .3s;white-space:nowrap}
+nav a::before{content:'';position:absolute;left:12px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#777}
+nav a:first-child{padding-left:0;color:#fff}nav a:first-child::before{display:none}
+nav a:hover{color:var(--gold)}
+.pill{display:inline-flex;align-items:center;gap:16px;padding:7px 7px 7px 26px;border:1px solid rgba(255,255,255,.6);border-radius:40px;font-size:.86rem;text-decoration:none;color:#fff;background:rgba(10,10,10,.35);transition:.3s;font-family:var(--sans);white-space:nowrap;justify-self:end}
+.pill i{width:30px;height:30px;border-radius:50%;background:#d4d4d4;color:#111;display:grid;place-items:center;transition:.3s}
+.pill i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill:hover{border-color:var(--gold);box-shadow:0 0 25px rgba(212,175,55,.3)}
+.pill:hover i{background:var(--gold);transform:translateX(3px)}
+
+/* HERO — concrete room with glowing ring */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:60px 5vw 0;overflow:hidden;background:#0b0b0b}
+.scene{position:absolute;top:0;bottom:0;left:48%;right:0;background:#111110;overflow:hidden}
+.wall{position:absolute;left:11%;right:0;top:11%;bottom:23%;background:radial-gradient(ellipse at 92% 8%,rgba(255,255,255,.17),transparent 42%),linear-gradient(180deg,#2c2c2a,#1c1c1a 70%,#171715);box-shadow:inset 18px 0 40px rgba(0,0,0,.45)}
+.pillar{position:absolute;left:0;top:0;width:12%;bottom:23%;background:linear-gradient(90deg,#4f4234,#86705a 38%,#6b5946 70%,#4a3e31);border-bottom-left-radius:150px;box-shadow:0 0 50px rgba(0,0,0,.6)}
+.top-shade{position:absolute;left:0;right:0;top:0;height:11%;background:linear-gradient(#0a0a0a,#161615)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:23%;background:radial-gradient(ellipse at 48% 8%,rgba(255,185,95,.3),transparent 62%),linear-gradient(180deg,#2e241a,#3a2e21 35%,#1c1610)}
+.ring{position:absolute;left:72.2%;top:43%;width:min(26.6vw,58vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  border:clamp(6px,.85vw,11px) solid #fff3d2;
+  box-shadow:0 0 10px 1px rgba(255,238,195,.95),0 0 46px 6px rgba(255,190,90,.5),inset 0 0 26px 2px rgba(255,200,110,.45),0 0 130px 30px rgba(255,170,60,.14);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 16px 3px #fff,0 0 70px 10px rgba(255,190,90,.6),inset 0 0 36px 4px rgba(255,200,110,.55),0 0 170px 40px rgba(255,170,60,.18)}}
+.ring-reflect{position:absolute;left:72.2%;top:84%;width:min(24vw,52vh);height:6vh;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,200,120,.28),transparent 68%);filter:blur(8px)}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 45%,transparent 40%,rgba(0,0,0,.55) 100%),linear-gradient(90deg,#0b0b0b 0,rgba(11,11,11,.9) 30%,transparent 48%);pointer-events:none;z-index:1}
+
+.hero-text{position:relative;z-index:2;max-width:46vw}
+.hero-title{font-family:var(--wide);font-weight:400;font-size:clamp(2.4rem,6.1vw,6.6rem);line-height:1.12;letter-spacing:.22em;text-transform:uppercase;margin-bottom:26px;margin-right:-.22em}
+.hero-title>span{display:block;white-space:nowrap}
+.hero-sub{font-size:clamp(1rem,1.45vw,1.35rem);color:#d2d2d2;font-weight:300;line-height:1.5}
+.hero-cta{display:flex;align-items:center;gap:34px;flex-wrap:wrap;margin-top:30px}
+.hero-cta .pill{justify-self:auto;padding-left:26px}
+.ig-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#c4c4c4;font-size:.9rem;transition:.3s}
+.ig-link:hover{color:var(--gold)}
+.ig-link svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ig-link .ext{width:13px;height:13px;margin-left:8px;stroke-width:1.6}
+
+.socials{position:absolute;left:5vw;bottom:36px;display:flex;gap:26px;z-index:3;color:#9d9d9d}
+.socials a{color:inherit;transition:.3s;display:grid}.socials a:hover{color:var(--gold)}
+.socials svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.socials svg.f{fill:currentColor;stroke:none}
+.mouse{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:20px;height:32px;border:1.5px solid #b5b5b5;border-radius:12px;z-index:3}
+.mouse::after{content:'';position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:#ddd;animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(10px)}}
+.edition{position:absolute;right:5vw;bottom:36px;z-index:3;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:#a8a8a8}
+
+/* SECTIONS */
+.wrap{max-width:1040px;margin:0 auto;padding:100px 20px;position:relative}
+.band{background:linear-gradient(180deg,rgba(212,175,55,.035),transparent)}
+.section-heading{text-align:center;margin-bottom:44px}
+.section-heading h2{font-family:var(--wide);font-weight:400;font-size:clamp(1.3rem,3vw,2rem);letter-spacing:.14em;text-transform:uppercase}
+.section-heading h2::after{content:'';display:block;width:50px;height:2px;background:var(--gold);margin:16px auto 14px;box-shadow:0 0 14px var(--gold)}
+.section-heading p{color:var(--muted);font-size:.85rem;letter-spacing:.08em;max-width:560px;margin:0 auto}
+.glass-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:40px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.5);transition:border-color .3s,box-shadow .3s}
+.glass-card:hover{border-color:rgba(212,175,55,.4)}
+
+/* PRICING */
+.pricing-table{width:100%;border-collapse:collapse;text-align:center}
+.pricing-table th{color:var(--gold);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;font-weight:500;padding:14px}
+.pricing-table td{padding:22px 14px;border-top:1px solid var(--line)}
+.size{font-family:var(--wide);font-size:1.3rem;color:var(--gold)}
+.price-col{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:#fff}
+.pricing-note{text-align:center;font-size:.8rem;color:var(--muted);margin-top:14px}
+
+/* CAROUSEL */
+.carousel-wrapper{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.carousel-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 6vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-item{flex:0 0 auto;width:min(80vw,320px);aspect-ratio:1;scroll-snap-align:center;padding:10px;display:grid;place-items:center;overflow:hidden;border-radius:22px}
+.carousel-item:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(212,175,55,.18)}
+.carousel-item img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;pointer-events:none}
+.swipe-hint{text-align:center;font-size:.7rem;color:var(--gold);letter-spacing:.25em;text-transform:uppercase;opacity:.75}
+
+/* STEPS */
+.steps-container{display:grid;gap:26px}
+.step-item{display:flex;gap:22px;align-items:flex-start}
+.step-number{flex-shrink:0;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--wide);font-size:.8rem;color:var(--gold);background:rgba(212,175,55,.06);box-shadow:0 0 18px rgba(212,175,55,.15)}
+.step-text h4{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;font-weight:600}
+.step-text p{font-size:.88rem;color:var(--muted)}
+.turnaround{text-align:center;margin-top:34px;font-family:var(--script);font-size:1.8rem;color:var(--gold)}
+
+/* POLICIES */
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.two-col h3{font-family:var(--serif);color:var(--gold);font-size:1.3rem;margin-bottom:22px}
+.policy-block,.faq-block{margin-bottom:24px}
+.policy-block:last-child,.faq-block:last-child{margin-bottom:0}
+.policy-block h4,.faq-block h4{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:600}
+.policy-block p,.faq-block p{font-size:.86rem;color:var(--muted);line-height:1.7}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:30px}
+.contact-item{background:rgba(212,175,55,.05);border:1px solid var(--line);border-radius:16px;padding:22px}
+.contact-item .label{display:block;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.contact-item .value{font-family:var(--serif);font-size:1.1rem}
+
+/* FOOTER */
+footer{text-align:center;padding:70px 20px 34px;border-top:1px solid var(--line);background:#050505}
+.footer-title{font-family:var(--wide);font-size:1.1rem;letter-spacing:.2em;color:var(--gold)}
+.footer-thanks{font-family:var(--script);font-size:2.1rem;margin:22px 0 10px}
+.footer-small{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin:28px 0}
+.copy{font-size:.68rem;letter-spacing:.2em;color:#666;margin-bottom:22px}
+.dev-credit{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid rgba(255,255,255,.08);border-radius:20px;color:var(--muted);text-decoration:none;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;transition:.3s}
+.dev-credit:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+.dev-credit svg{width:14px;height:14px;fill:currentColor}
+.whatsapp-float{position:fixed;bottom:26px;right:26px;width:58px;height:58px;border-radius:50%;background:#25D366;color:#0a0a0a;display:grid;place-items:center;z-index:1000;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:.3s}
+.whatsapp-float:hover{transform:scale(1.1) rotate(5deg)}
+
+.lam{display:inline-block;width:.92em;height:.74em;font-size:inherit;color:transparent;overflow:hidden;vertical-align:baseline;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M9 80 L40 12 Q50 -4 60 12 L91 80' fill='none' stroke='black' stroke-width='15' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M9 80 L40 12 Q50 -4 60 12 L91 80' fill='none' stroke='black' stroke-width='15' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  background:#fff}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  header{grid-template-columns:1fr auto;padding:18px 5vw}
+  nav{display:none}
+  .nav-brand h1{font-size:.78rem}
+  .pill{padding:6px 6px 6px 16px;font-size:.74rem;gap:10px}
+  .pill i{width:26px;height:26px}
+  .scene{left:0}
+  .wall{left:0;top:8%;bottom:30%}
+  .pillar{display:none}
+  .floor{height:30%}
+  .ring{left:50%;top:26%;width:min(52vw,30vh)}
+  .ring-reflect{left:50%;top:72%;width:60vw}
+  .hero::after{background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(0,0,0,.6) 100%),linear-gradient(180deg,transparent 35%,#0b0b0b 72%)}
+  .hero{align-items:flex-end;padding:0 6vw 110px;min-height:100svh}
+  .hero-text{max-width:none}
+  .hero-title{font-size:clamp(1.8rem,9vw,3.4rem);letter-spacing:.18em}
+  .socials{left:6vw;bottom:30px}
+  .edition{right:6vw;bottom:32px}
+  .mouse{display:none}
+  .glass-card{padding:26px}
+  .pricing-table th,.pricing-table td{padding:12px 6px}
+  .price-col{font-size:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
-    <!-- FLOATING NAVIGATION BAR -->
-    <header>
-        <a href="#" class="nav-brand">
-            <div class="nav-icon">D</div>
-            <div class="nav-text">
-                <h1>The Desnay Edit</h1>
-                <p>Personalised Newspapers</p>
-            </div>
-        </a>
-    </header>
+<header>
+  <a href="#home" class="nav-brand" aria-label="The Desnay Edit">
+    <h1>The Desn<span class="lam">A</span>y Edit</h1>
+    <p>Personalised Newspapers</p>
+  </a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#gallery">Birthdays</a>
+    <a href="#gallery">Matric Dances</a>
+    <a href="#gallery">Graduations</a>
+    <a href="#gallery">Anniversaries</a>
+  </nav>
+  <a href="https://wa.me/27722717467" class="pill">WhatsApp to Order <i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+</header>
 
-    <!-- MAIN HERO SECTION -->
-    <section class="hero">
-        
-        <div class="logo-container">
-            <div class="logo-title">The Desnay</div>
-            <div class="logo-title" style="font-size: 1.3rem; margin-top: -2px; margin-bottom: 5px;">Edit</div>
-            <div class="logo-subtitle">Personalised Newspapers</div>
-            
-            <div class="logo-script">Your story.</div>
-            <div class="logo-script">Your memories.</div>
-            
-            <div class="logo-tagline">Every Moment Deserves A Front Page</div>
-        </div>
+<section class="hero" id="home">
+  <div class="scene" aria-hidden="true">
+    <div class="wall"></div>
+    <div class="top-shade"></div>
+    <div class="pillar"></div>
+    <div class="floor"></div>
+  </div>
+  <div class="ring-reflect" aria-hidden="true"></div>
+  <div class="ring" aria-hidden="true"></div>
 
-        <p class="hero-subtitle">Welcome To</p>
-        
-        <h2 class="hero-title">The Desnay<br>Edit</h2>
-        <h3 class="hero-script-title">Turning moments into headlines.</h3>
-        
-        <div class="hero-events">
-            Birthdays • Matric Dances • Graduations • Anniversaries
-        </div>
+  <div class="hero-text">
+    <h2 class="hero-title" aria-label="Desnay Edit"><span>Desn<span class="lam">A</span>y</span><span>Edit</span></h2>
+    <p class="hero-sub">Turning moments into headlines.<br>Personalised Newspapers • From R120</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="pill">Price List <i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <a href="https://instagram.com/thedesnayedit" class="ig-link">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+        Instagram
+        <svg class="ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
 
-        <div class="contact-cta">
-            <a href="https://wa.me/27722717467" class="btn">WhatsApp to Order</a>
-            <a href="https://instagram.com/thedesnayedit" class="btn btn-outline">Instagram</a>
-        </div>
-    </section>
+  <div class="socials">
+    <a href="https://wa.me/27722717467" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+    <a href="https://instagram.com/thedesnayedit" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+    <!-- Replace # with the Facebook page link -->
+    <a href="#" aria-label="Facebook"><svg class="f" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 1.5 19.9v-7h-2.2V12h2.2V9.9c0-2.2 1.3-3.4 3.3-3.4.9 0 1.9.2 1.9.2v2.1h-1.1c-1.1 0-1.4.7-1.4 1.4V12h2.4l-.4 2.9h-2v7A10 10 0 0 0 12 2z"/></svg></a>
+  </div>
+  <div class="mouse"></div>
+  <div class="edition">2027</div>
+</section>
 
-    <!-- PRICING SECTION -->
-    <section class="section-padding">
-        <div class="section-heading">
-            <h2>Our Printed Price List</h2>
-            <p>Choose the size that suits your special moment.</p>
-        </div>
-        
-        <div class="glass-card" style="max-width: 700px; margin: 0 auto;">
-            <table class="pricing-table">
-                <thead>
-                    <tr>
-                        <th>Size</th>
-                        <th>Dimensions</th>
-                        <th>Price</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--gold-primary);">A4</td>
-                        <td>21 x 29.7 cm</td>
-                        <td class="price-col">R120</td>
-                    </tr>
-                    <tr>
-                        <td style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--gold-primary);">A3</td>
-                        <td>29.7 x 42 cm</td>
-                        <td class="price-col">R180</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p class="pricing-note">BLACK & WHITE is the standard finish. Colour printing is available at an additional cost.</p>
-            <p class="pricing-note" style="margin-top: 5px;">Each newspaper is personalised with your chosen photos, details and occasion.</p>
-        </div>
-    </section>
+<section class="wrap reveal" id="pricing">
+  <div class="section-heading">
+    <h2>Our Printed Price List</h2>
+    <p>Choose the size that suits your special moment.</p>
+  </div>
+  <div class="glass-card" style="max-width:700px;margin:0 auto">
+    <table class="pricing-table">
+      <thead><tr><th>Size</th><th>Dimensions</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td class="size">A4</td><td>21 x 29.7 cm</td><td class="price-col">R120</td></tr>
+        <tr><td class="size">A3</td><td>29.7 x 42 cm</td><td class="price-col">R180</td></tr>
+      </tbody>
+    </table>
+    <p class="pricing-note">BLACK &amp; WHITE is the standard finish. Colour printing is available at an additional cost.</p>
+    <p class="pricing-note" style="margin-top:5px">Each newspaper is personalised with your chosen photos, details and occasion.</p>
+  </div>
+</section>
 
-    <!-- SWIPE CAROUSEL GALLERY SECTION -->
-    <section class="section-padding" style="background: rgba(212, 175, 55, 0.02); max-width: 100%; padding-left: 0; padding-right: 0;">
-        <div class="section-heading">
-            <h2>Our Recent Editions</h2>
-            <p>A glimpse into the moments we've turned into headlines.</p>
-        </div>
+<section class="band reveal" id="gallery" style="padding:90px 0">
+  <div class="section-heading">
+    <h2>Our Recent Editions</h2>
+    <p>A glimpse into the moments we've turned into headlines.</p>
+  </div>
+  <div class="carousel-wrapper">
+    <div class="carousel-track">
+      <div class="glass-card carousel-item"><img src="image1.png" alt="Personalised Newspaper 1"></div>
+      <div class="glass-card carousel-item"><img src="image2.png" alt="Personalised Newspaper 2"></div>
+      <div class="glass-card carousel-item"><img src="image3.png" alt="Personalised Newspaper 3"></div>
+      <div class="glass-card carousel-item"><img src="image4.png" alt="Personalised Newspaper 4"></div>
+      <div class="glass-card carousel-item"><img src="image5.png" alt="Personalised Newspaper 5"></div>
+      <div class="glass-card carousel-item"><img src="image6.png" alt="Personalised Newspaper 6"></div>
+    </div>
+  </div>
+  <div class="swipe-hint">← Swipe to view →</div>
+</section>
 
-        <div class="carousel-wrapper">
-            <div class="carousel-track">
-                <div class="glass-card carousel-item">
-                    <img src="image1.png" alt="Personalised Newspaper 1">
-                </div>
-                <div class="glass-card carousel-item">
-                    <img src="image2.png" alt="Personalised Newspaper 2">
-                </div>
-                <div class="glass-card carousel-item">
-                    <img src="image3.png" alt="Personalised Newspaper 3">
-                </div>
-                <div class="glass-card carousel-item">
-                    <img src="image4.png" alt="Personalised Newspaper 4">
-                </div>
-                <div class="glass-card carousel-item">
-                    <img src="image5.png" alt="Personalised Newspaper 5">
-                </div>
-                <div class="glass-card carousel-item">
-                    <img src="image6.png" alt="Personalised Newspaper 6">
-                </div>
-            </div>
-        </div>
-        <div class="swipe-hint">← Swipe to view →</div>
-    </section>
+<section class="wrap reveal" id="order">
+  <div class="section-heading">
+    <h2>How To Order</h2>
+    <p>Your own personalised newspaper in a few simple steps.</p>
+  </div>
+  <div class="glass-card">
+    <div class="steps-container">
+      <div class="step-item"><div class="step-number">01</div><div class="step-text"><h4>Choose Your Size</h4><p>Select A4 or A3, and let me know whether you would like black &amp; white or colour.</p></div></div>
+      <div class="step-item"><div class="step-number">02</div><div class="step-text"><h4>Send Your Details</h4><p>DM on Instagram or WhatsApp with your photos, occasion, names, dates, wording and any special requests.</p></div></div>
+      <div class="step-item"><div class="step-number">03</div><div class="step-text"><h4>Pay Your Deposit</h4><p>A 50% deposit is required to secure your order and allow me to begin designing.</p></div></div>
+      <div class="step-item"><div class="step-number">04</div><div class="step-text"><h4>Approve &amp; Settle The Balance</h4><p>Once the design is ready, the remaining 50% must be paid before collection. Please check your details carefully before approving the design for printing.</p></div></div>
+      <div class="step-item"><div class="step-number">05</div><div class="step-text"><h4>Collect Your Order</h4><p>When the full balance has been paid and your newspaper is ready, we will confirm the collection arrangements.</p></div></div>
+    </div>
+    <p class="turnaround">Standard turnaround time: 2-3 days.</p>
+  </div>
+</section>
 
-    <!-- HOW TO ORDER SECTION -->
-    <section class="section-padding">
-        <div class="section-heading">
-            <h2>How To Order</h2>
-            <p>Your own personalised newspaper in a few simple steps.</p>
-        </div>
-        
-        <div class="glass-card">
-            <div class="steps-container">
-                <div class="step-item">
-                    <div class="step-number">01</div>
-                    <div class="step-text">
-                        <h4>Choose Your Size</h4>
-                        <p>Select A4 or A3, and let me know whether you would like black & white or colour.</p>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-number">02</div>
-                    <div class="step-text">
-                        <h4>Send Your Details</h4>
-                        <p>DM on Instagram or WhatsApp with your photos, occasion, names, dates, wording and any special requests.</p>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-number">03</div>
-                    <div class="step-text">
-                        <h4>Pay Your Deposit</h4>
-                        <p>A 50% deposit is required to secure your order and allow me to begin designing.</p>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-number">04</div>
-                    <div class="step-text">
-                        <h4>Approve & Settle The Balance</h4>
-                        <p>Once the design is ready, the remaining 50% must be paid before collection. Please check your details carefully before approving the design for printing.</p>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-number">05</div>
-                    <div class="step-text">
-                        <h4>Collect Your Order</h4>
-                        <p>When the full balance has been paid and your newspaper is ready, we will confirm the collection arrangements.</p>
-                    </div>
-                </div>
-            </div>
-            <p style="text-align: center; margin-top: 30px; font-family: var(--font-script); font-size: 1.5rem; color: var(--gold-primary);">Standard turnaround time: 2-3 days.</p>
-        </div>
-    </section>
+<section class="band reveal">
+  <div class="wrap">
+    <div class="section-heading">
+      <h2>Policies &amp; Info</h2>
+      <p>Please read through these before placing your order.</p>
+    </div>
+    <div class="two-col">
+      <div class="glass-card">
+        <h3>Our Policies</h3>
+        <div class="policy-block"><h4>Orders &amp; Confirmation</h4><p>A 50% deposit is required to confirm your booking and allow design work to begin. Please provide all wording, names, dates and other details accurately.</p></div>
+        <div class="policy-block"><h4>Payment</h4><p>The remaining 50% balance is payable once your design is complete and before collection of the printed newspaper. Your order can only be released once payment has been received in full.</p></div>
+        <div class="policy-block"><h4>Printing &amp; Colour</h4><p>Printed newspapers are available in A4 and A3. Black and white is the standard finish; colour printing is available at an additional cost.</p></div>
+        <div class="policy-block"><h4>Design Approval &amp; Changes</h4><p>Please review your design carefully and check all names, dates, spelling and wording. Any requested changes must be made before the design is sent for printing. Changes after printing has started may not be possible.</p></div>
+        <div class="policy-block"><h4>Cancellations &amp; Refunds</h4><p>The 50% deposit covers the booking and design work. Once design work has started, the deposit is non-refundable. If you need to cancel or discuss a concern, please contact me as soon as possible.</p></div>
+      </div>
+      <div class="glass-card">
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-block"><h4>Q: What occasions do you design for?</h4><p>A: Birthdays, matric dances, graduations, anniversaries, surprises and many other special occasions.</p></div>
+        <div class="faq-block"><h4>Q: What sizes are available?</h4><p>A: Printed newspapers are available in A4 and A3.</p></div>
+        <div class="faq-block"><h4>Q: How long does an order take?</h4><p>A: Please allow 2-3 days for completion once all required details have been received.</p></div>
+        <div class="faq-block"><h4>Q: Do you offer delivery?</h4><p>A: Delivery is not currently available. Collection arrangements will be confirmed when your order is ready.</p></div>
+        <div class="faq-block"><h4>Q: When can I request changes?</h4><p>A: Please request changes and check all details before the design goes to print.</p></div>
+        <div class="faq-block"><h4>Q: How does payment work?</h4><p>A: A 50% deposit is required before design work begins. The remaining 50% is due before collection.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- POLICIES & FAQ SECTION -->
-    <section class="section-padding" style="background: rgba(212, 175, 55, 0.02);">
-        <div class="section-heading">
-            <h2>Policies & Info</h2>
-            <p>Please read through these before placing your order.</p>
-        </div>
+<section class="wrap reveal" id="contact">
+  <div class="section-heading">
+    <h2>Let's Get In Touch</h2>
+    <p>Have a special occasion coming up? I'd love to help turn your memories into a personalised newspaper.</p>
+  </div>
+  <div class="glass-card" style="max-width:800px;margin:0 auto;text-align:center">
+    <div class="contact-grid">
+      <div class="contact-item"><span class="label">Instagram</span><span class="value">@thedesnayedit</span></div>
+      <div class="contact-item"><span class="label">WhatsApp</span><span class="value">072 271 7467</span></div>
+      <div class="contact-item"><span class="label">Based In</span><span class="value">South Africa</span></div>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:20px">DM to place an order or ask a question.</p>
+    <p style="font-family:var(--script);font-size:1.9rem;color:var(--gold)">Your moment deserves a front page.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a href="https://wa.me/27722717467" class="pill solid">WhatsApp to Order <i>→</i></a>
+      <a href="https://instagram.com/thedesnayedit" class="pill">Instagram <i>↗</i></a>
+    </div>
+  </div>
+</section>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
-            <!-- Policies -->
-            <div class="glass-card" style="margin-bottom: 0;">
-                <h3 style="color: var(--gold-primary); font-family: var(--font-serif); margin-bottom: 20px; font-size: 1.3rem;">Our Policies</h3>
-                
-                <div class="policy-block">
-                    <h4>Orders & Confirmation</h4>
-                    <p>A 50% deposit is required to confirm your booking and allow design work to begin. Please provide all wording, names, dates and other details accurately.</p>
-                </div>
-                <div class="policy-block">
-                    <h4>Payment</h4>
-                    <p>The remaining 50% balance is payable once your design is complete and before collection of the printed newspaper. Your order can only be released once payment has been received in full.</p>
-                </div>
-                <div class="policy-block">
-                    <h4>Printing & Colour</h4>
-                    <p>Printed newspapers are available in A4 and A3. Black and white is the standard finish; colour printing is available at an additional cost.</p>
-                </div>
-                <div class="policy-block">
-                    <h4>Design Approval & Changes</h4>
-                    <p>Please review your design carefully and check all names, dates, spelling and wording. Any requested changes must be made before the design is sent for printing. Changes after printing has started may not be possible.</p>
-                </div>
-                <div class="policy-block" style="margin-bottom: 0;">
-                    <h4>Cancellations & Refunds</h4>
-                    <p>The 50% deposit covers the booking and design work. Once design work has started, the deposit is non-refundable. If you need to cancel or discuss a concern, please contact me as soon as possible.</p>
-                </div>
-            </div>
+<footer>
+  <div class="footer-title">THE DESNAY EDIT</div>
+  <p style="font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:6px">Personalised Newspapers</p>
+  <div class="footer-thanks"><p>Thank you for supporting my small business.</p></div>
+  <p style="font-size:.8rem;color:var(--muted);max-width:500px;margin:0 auto">Thank you for choosing The Desnay Edit to be part of your special moments. Every order, share, recommendation and kind message means so much.</p>
+  <div class="footer-small">EVERY MOMENT DESERVES A FRONT PAGE.</div>
+  <div class="copy">© 2027 THE DESNAY EDIT</div>
+  <a href="https://wa.me/27648830548?text=Hi,%20I%20saw%20the%20Desnay%20Edit%20website%20and%20would%20like%20to%20inquire%20about%20getting%20a%20website%20built." target="_blank" class="dev-credit">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Site by Nathan • Let's Talk
+  </a>
+</footer>
 
-            <!-- FAQ -->
-            <div class="glass-card" style="margin-bottom: 0;">
-                <h3 style="color: var(--gold-primary); font-family: var(--font-serif); margin-bottom: 20px; font-size: 1.3rem;">Frequently Asked Questions</h3>
-                
-                <div class="faq-block">
-                    <h4>Q: What occasions do you design for?</h4>
-                    <p>A: Birthdays, matric dances, graduations, anniversaries, surprises and many other special occasions.</p>
-                </div>
-                <div class="faq-block">
-                    <h4>Q: What sizes are available?</h4>
-                    <p>A: Printed newspapers are available in A4 and A3.</p>
-                </div>
-                <div class="faq-block">
-                    <h4>Q: How long does an order take?</h4>
-                    <p>A: Please allow 2-3 days for completion once all required details have been received.</p>
-                </div>
-                <div class="faq-block">
-                    <h4>Q: Do you offer delivery?</h4>
-                    <p>A: Delivery is not currently available. Collection arrangements will be confirmed when your order is ready.</p>
-                </div>
-                <div class="faq-block">
-                    <h4>Q: When can I request changes?</h4>
-                    <p>A: Please request changes and check all details before the design goes to print.</p>
-                </div>
-                <div class="faq-block" style="margin-bottom: 0;">
-                    <h4>Q: How does payment work?</h4>
-                    <p>A: A 50% deposit is required before design work begins. The remaining 50% is due before collection.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<a href="https://wa.me/27722717467" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</a>
 
-    <!-- CONTACT SECTION -->
-    <section class="section-padding">
-        <div class="section-heading">
-            <h2>Let's Get In Touch</h2>
-            <p>Have a special occasion coming up? I'd love to help turn your memories into a personalised newspaper.</p>
-        </div>
-
-        <div class="glass-card" style="max-width: 800px; margin: 0 auto; text-align: center;">
-            <div class="contact-grid">
-                <div class="contact-item">
-                    <span class="label">Instagram</span>
-                    <span class="value">@thedesnayedit</span>
-                </div>
-                <div class="contact-item">
-                    <span class="label">WhatsApp</span>
-                    <span class="value">072 271 7467</span>
-                </div>
-                <div class="contact-item">
-                    <span class="label">Based In</span>
-                    <span class="value">South Africa</span>
-                </div>
-            </div>
-
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">DM to place an order or ask a question.</p>
-            <p style="font-family: var(--font-script); font-size: 1.8rem; color: var(--gold-primary);">Your moment deserves a front page.</p>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-title">THE DESNAY EDIT</div>
-        <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">Personalised Newspapers</p>
-        
-        <div class="footer-thanks">
-            <p>Thank you for supporting my small business.</p>
-        </div>
-
-        <p style="font-size: 0.8rem; color: var(--text-muted); max-width: 500px; margin: 0 auto;">
-            Thank you for choosing The Desnay Edit to be part of your special moments. Every order, share, recommendation and kind message means so much.
-        </p>
-
-        <div class="footer-small">
-            EVERY MOMENT DESERVES A FRONT PAGE.
-        </div>
-
-        <!-- DEVELOPER CREDIT -->
-        <a href="https://wa.me/27648830548?text=Hi,%20I%20saw%20the%20Desnay%20Edit%20website%20and%20would%20like%20to%20inquire%20about%20getting%20a%20website%20built." target="_blank" class="dev-credit">
-            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            Site by Nathan • Let's Talk
-        </a>
-    </footer>
-
-    <!-- FLOATING WHATSAPP BUTTON -->
-    <a href="https://wa.me/27722717467" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-    </a>
-
+<script>
+addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>40));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
-    </html>
+</html>
